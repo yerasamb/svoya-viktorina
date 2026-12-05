@@ -1,54 +1,55 @@
 # Категория «Угадай фильм»: отрывок с YouTube, нужно назвать фильм.
 # Формат: уровень|id ролика YouTube|секунда начала|название по-русски|оригинальное название, год
-# Ролики — официальные сцены (Movieclips, JoBlo, каналы студий). Отрывок играет не больше 50 с
-# и останавливается за 15 с до конца ролика, где обычно заставка с названием.
+# Ролики — официальные сцены (Movieclips, JoBlo, каналы студий), все проверены: встраиваются на сайт.
+# Отрывок идёт не больше 45 с и останавливается за 25 с до конца ролика, где обычно заставка с названием.
+# Перед проверкой новых роликов: ошибка 150/101 у YouTube значит «встраивать запрещено» — такой не подходит.
 1|BKviRM0KF2A|8|Мстители: Финал|Avengers: Endgame, 2019
 1|moSFlvxnbgk|15|Холодное сердце|Frozen, 2013
-1|Tflw6GYA8Q8|5|Человек-паук: Нет пути домой|Spider-Man: No Way Home, 2021
-1|ICte3oYbY1I|5|Джокер|Joker, 2019
-1|Ph-9JCRI7QE|5|Барби|Barbie, 2023
+1|5KWSJiINBBc|8|Человек-паук: Нет пути домой|Spider-Man: No Way Home, 2021
+1|4M2WTfCDtyU|8|Джокер|Joker, 2019
+1|467B06wsp30|8|Барби|Barbie, 2023
 1|_ihVsEYQP8E|8|Гарри Поттер и Дары Смерти: Часть II|Harry Potter and the Deathly Hallows – Part 2, 2011
-1|ZM2k1UmcCXg|5|Аватар|Avatar, 2009
-1|_e2duGWYwxg|5|Зверополис|Zootopia, 2016
-1|mFl8nzZuExE|5|Шрек|Shrek, 2001
-1|kDwPkzBj1Ns|5|Гадкий я|Despicable Me, 2010
-2|X-KDt-G1pJ0|5|Начало|Inception, 2010
-2|87zCgfIccXM|5|Интерстеллар|Interstellar, 2014
-2|O2IwMUWMpOA|5|Чёрная Пантера|Black Panther, 2018
-2|ppOVLojanC8|5|Тёмный рыцарь|The Dark Knight, 2008
-2|oSvrQyqU6RQ|5|Тайна Коко|Coco, 2017
-2|hKoRaAGO3Z4|5|Топ Ган: Мэверик|Top Gun: Maverick, 2022
-2|5ywvhn6Y4aE|5|Мир Юрского периода|Jurassic World, 2015
-2|0_1NU60qHWs|5|Кунг-фу Панда|Kung Fu Panda, 2008
-2|BQWuxu06Me8|5|Стражи Галактики|Guardians of the Galaxy, 2014
-2|F5rnYAGyYVA|5|Форсаж 5|Fast Five, 2011
-3|eSVKuXpLiQw|5|Дюна|Dune, 2021
-3|CuYNMyn0uB8|5|Волк с Уолл-стрит|The Wolf of Wall Street, 2013
-3|_8w9rOpV3gc|5|Ла-Ла Ленд|La La Land, 2016
-3|W28kNzz50pw|5|Безумный Макс: Дорога ярости|Mad Max: Fury Road, 2015
-3|eL0nNwSFi2s|5|Голодные игры|The Hunger Games, 2012
-3|SNVDvTYcsq8|5|Доктор Стрэндж|Doctor Strange, 2016
-3|1o8GWhoD53I|5|Кот в сапогах 2: Последнее желание|Puss in Boots: The Last Wish, 2022
-3|yu3iX6zxbm0|5|Джон Уик|John Wick, 2014
-3|jGLzdtyRN1s|5|Главный герой|Free Guy, 2021
-3|3v9Pfg4Ocbg|5|Человек-паук: Через вселенные|Spider-Man: Into the Spider-Verse, 2018
-4|HSyvYSsFLCE|5|Паразиты|Parasite, 2019
-4|ABvEHIbUYNg|5|Всё везде и сразу|Everything Everywhere All at Once, 2022
-4|bqAGt9-ByQA|5|Достать ножи|Knives Out, 2019
-4|y1OhC9h3flY|5|Прочь|Get Out, 2017
-4|cwUzUzpG8aM|5|1917|1917, 2019
-4|pPY-eaIwTG4|5|Гравитация|Gravity, 2013
-4|_oLBVF_VYRM|5|Малыш на драйве|Baby Driver, 2017
-4|CFkwcPJRSUc|5|Джанго освобождённый|Django Unchained, 2012
-4|Qwx9wZgxUoQ|5|Миссия невыполнима: Последствия|Mission: Impossible – Fallout, 2018
-4|BH-UmA5Lt3g|5|Марсианин|The Martian, 2015
-5|VnuImW1dWAk|5|Одержимость|Whiplash, 2014
-5|bbX5KM0tFVk|5|Бегущий по лезвию 2049|Blade Runner 2049, 2017
-5|jCk70NdkAkY|5|Отель «Гранд Будапешт»|The Grand Budapest Hotel, 2014
-5|mBdWBpsA5eQ|5|Прибытие|Arrival, 2016
-5|gZly8C6WBRg|5|Выживший|The Revenant, 2015
-5|sdDsHQR9Ol4|5|Довод|Tenet, 2020
-5|NTh6jOsaGMQ|5|Ford против Ferrari|Ford v Ferrari, 2019
-5|600nKMJOozo|5|Логан|Logan, 2017
-5|KihpUEKi4TA|5|Остров проклятых|Shutter Island, 2010
-5|VlSkPA60ujQ|5|Социальная сеть|The Social Network, 2010
+1|ZM2k1UmcCXg|8|Аватар|Avatar, 2009
+1|_e2duGWYwxg|8|Зверополис|Zootopia, 2016
+1|mFl8nzZuExE|8|Шрек|Shrek, 2001
+1|kDwPkzBj1Ns|8|Гадкий я|Despicable Me, 2010
+2|X-KDt-G1pJ0|8|Начало|Inception, 2010
+2|87zCgfIccXM|8|Интерстеллар|Interstellar, 2014
+2|O2IwMUWMpOA|8|Чёрная Пантера|Black Panther, 2018
+2|ppOVLojanC8|8|Тёмный рыцарь|The Dark Knight, 2008
+2|oSvrQyqU6RQ|8|Тайна Коко|Coco, 2017
+2|hKoRaAGO3Z4|8|Топ Ган: Мэверик|Top Gun: Maverick, 2022
+2|A_HjMIjzyMU|8|Шрек 2|Shrek 2, 2004
+2|0_1NU60qHWs|8|Кунг-фу Панда|Kung Fu Panda, 2008
+2|BQWuxu06Me8|8|Стражи Галактики|Guardians of the Galaxy, 2014
+2|F5rnYAGyYVA|8|Форсаж 5|Fast Five, 2011
+3|eSVKuXpLiQw|8|Дюна|Dune, 2021
+3|96DgnzMJ22c|8|Грань будущего|Edge of Tomorrow, 2014
+3|_8w9rOpV3gc|8|Ла-Ла Ленд|La La Land, 2016
+3|W28kNzz50pw|8|Безумный Макс: Дорога ярости|Mad Max: Fury Road, 2015
+3|eL0nNwSFi2s|8|Голодные игры|The Hunger Games, 2012
+3|SNVDvTYcsq8|8|Доктор Стрэндж|Doctor Strange, 2016
+3|1o8GWhoD53I|8|Кот в сапогах 2: Последнее желание|Puss in Boots: The Last Wish, 2022
+3|yu3iX6zxbm0|8|Джон Уик|John Wick, 2014
+3|jGLzdtyRN1s|8|Главный герой|Free Guy, 2021
+3|3v9Pfg4Ocbg|8|Человек-паук: Через вселенные|Spider-Man: Into the Spider-Verse, 2018
+4|fbLP345xThk|8|Первому игроку приготовиться|Ready Player One, 2018
+4|ABvEHIbUYNg|8|Всё везде и сразу|Everything Everywhere All at Once, 2022
+4|bqAGt9-ByQA|8|Достать ножи|Knives Out, 2019
+4|y1OhC9h3flY|8|Прочь|Get Out, 2017
+4|cwUzUzpG8aM|8|1917|1917, 2019
+4|pPY-eaIwTG4|8|Гравитация|Gravity, 2013
+4|_oLBVF_VYRM|8|Малыш на драйве|Baby Driver, 2017
+4|CFkwcPJRSUc|8|Джанго освобождённый|Django Unchained, 2012
+4|Qwx9wZgxUoQ|8|Миссия невыполнима: Последствия|Mission: Impossible – Fallout, 2018
+4|BH-UmA5Lt3g|8|Марсианин|The Martian, 2015
+5|VnuImW1dWAk|8|Одержимость|Whiplash, 2014
+5|bbX5KM0tFVk|8|Бегущий по лезвию 2049|Blade Runner 2049, 2017
+5|jCk70NdkAkY|8|Отель «Гранд Будапешт»|The Grand Budapest Hotel, 2014
+5|Ffzv6pC5P3I|8|Прибытие|Arrival, 2016
+5|gZly8C6WBRg|8|Выживший|The Revenant, 2015
+5|sdDsHQR9Ol4|8|Довод|Tenet, 2020
+5|NTh6jOsaGMQ|8|Ford против Ferrari|Ford v Ferrari, 2019
+5|600nKMJOozo|8|Логан|Logan, 2017
+5|KihpUEKi4TA|8|Остров проклятых|Shutter Island, 2010
+5|VlSkPA60ujQ|8|Социальная сеть|The Social Network, 2010
