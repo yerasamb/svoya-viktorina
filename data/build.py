@@ -19,6 +19,14 @@ for ln in open('data/lang.txt',encoding='utf-8'):
     p=ln.split('|');assert len(p)==5,ln;n+=1
     lang['q'].append([int(p[0]),'На каком языке эта надпись?',p[3].strip()+' — «'+p[4].strip()+'»','img/lang/%02d.webp'%n])
 cats.append(lang)
+# «Угадай фильм»: data/movies.txt, "уровень|id YouTube|старт|название|оригинал, год"; картинка вопроса — "yt:ID@старт"
+mov={'id':'movie','name':'Угадай фильм','q':[]}
+for ln in open('data/movies.txt',encoding='utf-8'):
+    ln=ln.rstrip('\n')
+    if not ln.strip() or ln.startswith('#'): continue
+    p=ln.split('|');assert len(p)==5 and len(p[1])==11,ln
+    mov['q'].append([int(p[0]),'Из какого фильма этот отрывок?','«'+p[3].strip()+'» ('+p[4].strip()+')','yt:%s@%d'%(p[1],int(p[2]))])
+cats.append(mov)
 tot=0
 for c in cats:
     cnt=collections.Counter(q[0] for q in c['q'])

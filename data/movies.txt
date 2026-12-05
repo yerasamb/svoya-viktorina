@@ -1,0 +1,54 @@
+# Категория «Угадай фильм»: отрывок с YouTube, нужно назвать фильм.
+# Формат: уровень|id ролика YouTube|секунда начала|название по-русски|оригинальное название, год
+# Ролики — официальные сцены (Movieclips, JoBlo, каналы студий). Отрывок играет не больше 50 с
+# и останавливается за 15 с до конца ролика, где обычно заставка с названием.
+1|BKviRM0KF2A|8|Мстители: Финал|Avengers: Endgame, 2019
+1|moSFlvxnbgk|15|Холодное сердце|Frozen, 2013
+1|Tflw6GYA8Q8|5|Человек-паук: Нет пути домой|Spider-Man: No Way Home, 2021
+1|ICte3oYbY1I|5|Джокер|Joker, 2019
+1|Ph-9JCRI7QE|5|Барби|Barbie, 2023
+1|_ihVsEYQP8E|8|Гарри Поттер и Дары Смерти: Часть II|Harry Potter and the Deathly Hallows – Part 2, 2011
+1|ZM2k1UmcCXg|5|Аватар|Avatar, 2009
+1|_e2duGWYwxg|5|Зверополис|Zootopia, 2016
+1|mFl8nzZuExE|5|Шрек|Shrek, 2001
+1|kDwPkzBj1Ns|5|Гадкий я|Despicable Me, 2010
+2|X-KDt-G1pJ0|5|Начало|Inception, 2010
+2|87zCgfIccXM|5|Интерстеллар|Interstellar, 2014
+2|O2IwMUWMpOA|5|Чёрная Пантера|Black Panther, 2018
+2|ppOVLojanC8|5|Тёмный рыцарь|The Dark Knight, 2008
+2|oSvrQyqU6RQ|5|Тайна Коко|Coco, 2017
+2|hKoRaAGO3Z4|5|Топ Ган: Мэверик|Top Gun: Maverick, 2022
+2|5ywvhn6Y4aE|5|Мир Юрского периода|Jurassic World, 2015
+2|0_1NU60qHWs|5|Кунг-фу Панда|Kung Fu Panda, 2008
+2|BQWuxu06Me8|5|Стражи Галактики|Guardians of the Galaxy, 2014
+2|F5rnYAGyYVA|5|Форсаж 5|Fast Five, 2011
+3|eSVKuXpLiQw|5|Дюна|Dune, 2021
+3|CuYNMyn0uB8|5|Волк с Уолл-стрит|The Wolf of Wall Street, 2013
+3|_8w9rOpV3gc|5|Ла-Ла Ленд|La La Land, 2016
+3|W28kNzz50pw|5|Безумный Макс: Дорога ярости|Mad Max: Fury Road, 2015
+3|eL0nNwSFi2s|5|Голодные игры|The Hunger Games, 2012
+3|SNVDvTYcsq8|5|Доктор Стрэндж|Doctor Strange, 2016
+3|1o8GWhoD53I|5|Кот в сапогах 2: Последнее желание|Puss in Boots: The Last Wish, 2022
+3|yu3iX6zxbm0|5|Джон Уик|John Wick, 2014
+3|jGLzdtyRN1s|5|Главный герой|Free Guy, 2021
+3|3v9Pfg4Ocbg|5|Человек-паук: Через вселенные|Spider-Man: Into the Spider-Verse, 2018
+4|HSyvYSsFLCE|5|Паразиты|Parasite, 2019
+4|ABvEHIbUYNg|5|Всё везде и сразу|Everything Everywhere All at Once, 2022
+4|bqAGt9-ByQA|5|Достать ножи|Knives Out, 2019
+4|y1OhC9h3flY|5|Прочь|Get Out, 2017
+4|cwUzUzpG8aM|5|1917|1917, 2019
+4|pPY-eaIwTG4|5|Гравитация|Gravity, 2013
+4|_oLBVF_VYRM|5|Малыш на драйве|Baby Driver, 2017
+4|CFkwcPJRSUc|5|Джанго освобождённый|Django Unchained, 2012
+4|Qwx9wZgxUoQ|5|Миссия невыполнима: Последствия|Mission: Impossible – Fallout, 2018
+4|BH-UmA5Lt3g|5|Марсианин|The Martian, 2015
+5|VnuImW1dWAk|5|Одержимость|Whiplash, 2014
+5|bbX5KM0tFVk|5|Бегущий по лезвию 2049|Blade Runner 2049, 2017
+5|jCk70NdkAkY|5|Отель «Гранд Будапешт»|The Grand Budapest Hotel, 2014
+5|mBdWBpsA5eQ|5|Прибытие|Arrival, 2016
+5|gZly8C6WBRg|5|Выживший|The Revenant, 2015
+5|sdDsHQR9Ol4|5|Довод|Tenet, 2020
+5|NTh6jOsaGMQ|5|Ford против Ferrari|Ford v Ferrari, 2019
+5|600nKMJOozo|5|Логан|Logan, 2017
+5|KihpUEKi4TA|5|Остров проклятых|Shutter Island, 2010
+5|VlSkPA60ujQ|5|Социальная сеть|The Social Network, 2010
