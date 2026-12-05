@@ -1,4 +1,4 @@
-import json,collections,glob
+import json,collections
 cats=[];cur=None
 for f in ['data/1.txt','data/2.txt','data/3.txt']:
     for ln in open(f,encoding='utf-8'):
@@ -11,16 +11,6 @@ for f in ['data/1.txt','data/2.txt','data/3.txt']:
         q=[int(p[0]),p[1].strip(),p[2].strip()]
         if len(p)==4: q.append(p[3].strip())
         cur['q'].append(q)
-# anime: data/anime/*.txt, "### Title" headers; question = [level, q, a, img(""), title]
-anime={'id':'anime','name':'Аниме','q':[]};sub=None
-for f in sorted(glob.glob('data/anime/*.txt')):
-    for ln in open(f,encoding='utf-8'):
-        ln=ln.rstrip('\n')
-        if not ln.strip(): continue
-        if ln.startswith('### '): sub=ln[4:].strip();continue
-        p=ln.split('|');assert len(p)==3 and sub,ln
-        anime['q'].append([int(p[0]),p[1].strip(),p[2].strip(),"",sub])
-cats.append(anime)
 tot=0
 for c in cats:
     cnt=collections.Counter(q[0] for q in c['q'])
