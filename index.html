@@ -314,7 +314,7 @@ async function host(){
   $("hostView").hidden=false;
   let DB=null,cur=null,tick=null,left=0,aLeft=0,actx=null,client=null,up=false;
   const seenAt={1:0,2:0};
-  const fresh=o=>({room:o&&o.room||rnd(4),teams:o?o.teams.map(t=>({name:t.name,score:0})):[{name:"Команда 1",score:0},{name:"Команда 2",score:0}],sel:o?o.sel:[0,1,2,3,4,5,6,7,8,9,10],timer:o?o.timer:30,atime:o&&o.atime!=null?o.atime:10,round:0,board:null,used:{},chooser:0,log:[],seen:o?o.seen:{}});
+  const fresh=o=>({room:o&&o.room||rnd(4),teams:o?o.teams.map(t=>({name:t.name,score:0})):[{name:"Команда 1",score:0},{name:"Команда 2",score:0}],sel:o?o.sel:[0,1,2,3,4,5,6,7,8,9],timer:o?o.timer:30,atime:o&&o.atime!=null?o.atime:10,round:0,board:null,used:{},chooser:0,log:[],seen:o?o.seen:{},dv:9});
   let S=null;
   try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!S||!S.teams||!S.sel)S=fresh();
@@ -550,10 +550,9 @@ async function host(){
   $("qImg").addEventListener("error",()=>{$("qCredit").textContent="Фото не загрузилось — проверьте интернет. Ответ ведущий может прочитать в «Показать ответ»."});
 
   startLink();
-  try{const res=await fetch("questions.json?v=8",{cache:"no-cache"});DB=await res.json()}catch(e){$("board").innerHTML='<div class="board done"><h2>Не удалось загрузить вопросы</h2><p>Обновите страницу.</p></div>';return}
+  try{const res=await fetch("questions.json?v=9",{cache:"no-cache"});DB=await res.json()}catch(e){$("board").innerHTML='<div class="board done"><h2>Не удалось загрузить вопросы</h2><p>Обновите страницу.</p></div>';return}
   if(S.sel.some(c=>!DB.cats[c])||(S.board&&S.board.some(b=>!DB.cats[b[0]]))){S.sel=DB.cats.map((_,i)=>i).slice(0,10);S.board=null}
-  if(S.dv!==6&&S.dv!==7&&S.dv!==8){S=Object.assign(fresh(S),{dv:8});S.seen={};S.sel=DB.cats.map((_,i)=>i)}
-  else if(S.dv===6||S.dv===7){const ai=DB.cats.findIndex(c=>c.id==="anime");Object.keys(S.seen).forEach(k=>{if(k.startsWith(ai+"-"))delete S.seen[k]});S=Object.assign(fresh(S),{dv:8})}
+  if(S.dv!==9){S=Object.assign(fresh(S),{dv:9});S.seen={};S.sel=DB.cats.map((_,i)=>i)}
   render();
 }
 
