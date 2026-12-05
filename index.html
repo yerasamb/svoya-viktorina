@@ -65,6 +65,14 @@ h1 span{color:var(--gold)}
 .qh span{font:400 clamp(24px,3vw,36px) "Russo One",sans-serif;color:var(--gold);white-space:nowrap}
 .qt{font:500 clamp(24px,4vw,48px)/1.2 Rubik,sans-serif;margin:20px 0 22px;text-wrap:balance}
 .qimg{display:block;max-width:min(100%,640px);max-height:min(44vh,420px);margin:18px auto 0;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 12px 30px rgba(0,0,0,.45)}
+.qvid{position:relative;width:min(100%,760px,calc(36vh*16/9));aspect-ratio:16/9;margin:18px auto 0;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 12px 30px rgba(0,0,0,.45)}
+.qvid iframe,.qvid #ytBox{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vtop{position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(#000 0 55%,transparent);pointer-events:none;z-index:2}
+.vshield{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:16px;background:#060b2b;color:var(--ink);font:400 clamp(18px,2.4vw,28px) "Russo One",sans-serif;cursor:pointer}
+.vshield small{font:400 14px Rubik,sans-serif;color:var(--mute)}
+.vshield.play{background:transparent;color:transparent}
+.vshield.play small{display:none}
+.vctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .credit{text-align:center;color:var(--mute);font-size:12px;margin-top:6px;min-height:0}
 .btn.big{min-height:56px;padding:0 26px;font-size:18px}
 .team .sc.neg{color:var(--bad)}
@@ -149,7 +157,7 @@ body[data-st=win] .bz{filter:none;background:radial-gradient(circle at 35% 30%,#
   </div>
   <div class="teams" id="teams"></div>
   <div id="board"></div>
-  <p class="hint">Выбирает команда с золотой меткой. Кнопки на пультах открываются сразу вместе с вопросом — отвечает тот, кто нажал первым. Верно — плюс цена вопроса, неверно — минус, и право ответа у соперников. Клавиши: <b>1</b>/<b>2</b> — отдать ответ вручную, пробел — показать ответ, Esc — вернуть вопрос на табло.</p>
+  <p class="hint">Выбирает команда с золотой меткой. Кнопки на пультах открываются сразу вместе с вопросом — отвечает тот, кто нажал первым. Верно — плюс цена вопроса, неверно — минус, и право ответа у соперников. Клавиши: <b>1</b>/<b>2</b> — отдать ответ вручную, пробел — показать ответ, <b>V</b> — пуск/пауза отрывка в «Угадай фильм», Esc — вернуть вопрос на табло.</p>
 </div>
 </div>
 
@@ -157,6 +165,8 @@ body[data-st=win] .bz{filter:none;background:radial-gradient(circle at 35% 30%,#
   <div class="card">
     <div class="qh"><b id="qCat"></b><span id="qVal"></span></div>
     <img class="qimg" id="qImg" alt="Картинка к вопросу" hidden>
+    <div class="qvid" id="qVid" hidden><div id="ytBox"></div><div class="vtop"></div><div class="vshield" id="vShield" data-act="vplay"></div></div>
+    <div class="vctl" id="vCtl" hidden><button class="btn" type="button" data-act="vplay" id="vPlay">▶ Смотреть</button><button class="btn" type="button" data-act="vre">↺ Сначала</button></div>
     <div class="credit" id="qCredit"></div>
     <div class="qt" id="qText"></div>
     <div class="buzz" id="buzz" aria-live="assertive"></div>
@@ -314,7 +324,7 @@ async function host(){
   $("hostView").hidden=false;
   let DB=null,cur=null,tick=null,left=0,aLeft=0,actx=null,client=null,up=false;
   const seenAt={1:0,2:0};
-  const fresh=o=>({room:o&&o.room||rnd(4),teams:o?o.teams.map(t=>({name:t.name,score:0})):[{name:"Команда 1",score:0},{name:"Команда 2",score:0}],sel:o?o.sel:[0,1,2,3,4,5,6,7,8,9],timer:o?o.timer:30,atime:o&&o.atime!=null?o.atime:10,round:0,board:null,used:{},chooser:0,log:[],seen:o?o.seen:{},dv:9});
+  const fresh=o=>({room:o&&o.room||rnd(4),teams:o?o.teams.map(t=>({name:t.name,score:0})):[{name:"Команда 1",score:0},{name:"Команда 2",score:0}],sel:o?o.sel:[0,1,2,3,4,5,6,7,8,9,10],timer:o?o.timer:30,atime:o&&o.atime!=null?o.atime:10,round:0,board:null,used:{},chooser:0,log:[],seen:o?o.seen:{},dv:10});
   let S=null;
   try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!S||!S.teams||!S.sel)S=fresh();
@@ -339,7 +349,7 @@ async function host(){
   }
   function deal(){S.board=S.sel.filter(c=>DB.cats[c]).map(c=>[c,[1,2,3,4,5].map(l=>pick(c,l))]);save()}
   const pre=new Map();
-  function preload(){if(!S.board)return;S.board.forEach(b=>b[1].forEach(i=>{const u=DB.cats[b[0]].q[i][3];if(u&&!pre.has(u)){const im=new Image();im.decoding="async";im.src=u;pre.set(u,im)}}))}
+  function preload(){if(!S.board)return;S.board.forEach(b=>b[1].forEach(i=>{const u=DB.cats[b[0]].q[i][3];if(u&&!/^yt:/.test(u)&&!pre.has(u)){const im=new Image();im.decoding="async";im.src=u;pre.set(u,im)}}))}
   function beep(f,d){try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.type="square";o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}}
 
   function pub(){
@@ -405,7 +415,7 @@ async function host(){
     if(cur&&!cur.done){
       if(cur.ph==="ans"&&S.atime){show=true;frac=aLeft/S.atime;low=aLeft<=3;txt=aLeft>0?"На ответ: "+aLeft+" с":"Время на ответ вышло!"}
       else if(cur.ph==="ans")txt="Команда отвечает";
-      else if(S.timer){show=true;frac=left/S.timer;low=left<=5;txt=left>0?"Осталось "+left+" с":"Время вышло"}
+      else if(S.timer){show=true;frac=left/S.timer;low=left<=5;txt=vPlaying()?"Таймер ждёт, пока идёт отрывок":left>0?"Осталось "+left+" с":"Время вышло"}
     }
     $("timer").style.visibility=show?"":"hidden";
     $("timerBar").style.width=(Math.max(0,frac)*100)+"%";
@@ -416,7 +426,7 @@ async function host(){
     clearInterval(tick);
     tick=setInterval(()=>{
       if(!cur||cur.done)return;
-      if(cur.ph==="open"&&S.timer){left--;if(left<=0){cur.ph="shut";beep(220,.6);drawQ();pub()}}
+      if(cur.ph==="open"&&S.timer&&!vPlaying()){left--;if(left<=0){cur.ph="shut";beep(220,.6);drawQ();pub()}}
       else if(cur.ph==="ans"&&S.atime&&aLeft>0){aLeft--;if(aLeft===0){beep(200,.8);drawQ()}}
       drawTimer();
     },1000);
@@ -432,13 +442,52 @@ async function host(){
       el.appendChild(w);
     });
   }
+  // «Угадай фильм»: ролик YouTube за заслонкой, чтобы не было видно названия и похожих видео
+  const VLEN=50,VTAIL=15;let yt=null,ytReady=null,vid=null,vTick=null;
+  function ytApi(){
+    if(!ytReady)ytReady=new Promise((res,rej)=>{window.onYouTubeIframeAPIReady=()=>res();const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=()=>{ytReady=null;rej()};document.head.appendChild(s)});
+    return ytReady;
+  }
+  function vShield(t,sub){const sh=$("vShield");sh.className="vshield"+(t===null?" play":"");sh.innerHTML=t===null?"":esc(t)+(sub?"<small>"+esc(sub)+"</small>":"")}
+  function vPlaying(){return !!(vid&&vid.st==="play")}
+  function vStop(msg,sub){if(!vid)return;try{yt&&yt.pauseVideo()}catch(e){}vid.st="stop";clearInterval(vTick);vShield(msg||"Отрывок закончился",msg?sub:"▶ — посмотреть ещё раз");$("vPlay").textContent=msg?"▶ Продолжить":"▶ Ещё раз";drawTimer()}
+  function vPlay(fromStart){
+    if(!vid||!yt||!vid.ok)return;
+    if(fromStart||vid.st==="new")yt.seekTo(vid.s,true);
+    else if(vid.st==="stop"&&yt.getCurrentTime()>=vid.end-1)yt.seekTo(vid.s,true);
+    yt.playVideo();
+  }
+  function vToggle(){if(!vid)return;if(vPlaying())vStop("Пауза","▶ — продолжить");else vPlay(false)}
+  function vOpen(spec){
+    const m=/^yt:([\w-]{11})@(\d+)$/.exec(spec);if(!m)return;
+    vid={id:m[1],s:+m[2],end:+m[2]+VLEN,st:"new",ok:false};
+    $("qVid").hidden=false;$("vCtl").hidden=false;$("vPlay").textContent="▶ Смотреть";
+    vShield("Загружаю отрывок…");
+    const me=vid;
+    ytApi().then(()=>{
+      if(vid!==me)return;
+      $("ytBox").outerHTML='<div id="ytBox"></div>';
+      yt=new YT.Player("ytBox",{host:"https://www.youtube-nocookie.com",videoId:me.id,
+        playerVars:{start:me.s,controls:0,disablekb:1,fs:0,rel:0,iv_load_policy:3,modestbranding:1,playsinline:1,cc_load_policy:0},
+        events:{
+          onReady:()=>{if(vid!==me)return;me.ok=true;const d=yt.getDuration()||0;if(d)me.end=Math.max(me.s+10,Math.min(me.s+VLEN,d-VTAIL));vShield("▶ Смотреть отрывок","Название фильма скрыто");vPlay(true)},
+          onStateChange:e=>{if(vid!==me)return;
+            if(e.data===YT.PlayerState.PLAYING){me.st="play";vShield(null);$("vPlay").textContent="⏸ Пауза";clearInterval(vTick);vTick=setInterval(()=>{if(yt&&yt.getCurrentTime&&yt.getCurrentTime()>=me.end)vStop()},250);drawTimer()}
+            else if(e.data===YT.PlayerState.ENDED)vStop();
+            else if(e.data===YT.PlayerState.PAUSED&&me.st==="play")vStop("Пауза","▶ — продолжить")},
+          onError:()=>{if(vid!==me)return;me.ok=false;vShield("Видео не загрузилось","Ролик недоступен. Ответ — в «Показать ответ»")}
+        }});
+    }).catch(()=>{if(vid===me)vShield("Видео не загрузилось","Нужен интернет. Ответ — в «Показать ответ»")});
+  }
+  function vClose(){clearInterval(vTick);vid=null;try{yt&&yt.destroy()}catch(e){}yt=null;$("ytBox").outerHTML='<div id="ytBox"></div>';$("qVid").hidden=true;$("vCtl").hidden=true}
   function openQ(g,i){
     const b=S.board[g],q=DB.cats[b[0]].q[b[1][i]];
     cur={g,i,r:S.round,val:BASE[i]*(S.round+1),tok:tok(),ph:"open",win:0,bl:[],done:0,ok:0,rev:false,cat:DB.cats[b[0]].name+(q[4]?" · "+q[4]:""),q:q[1],a:q[2],img:q[3]||""};
     left=S.timer;aLeft=S.atime;
     $("qCat").textContent=cur.cat;$("qVal").textContent=cur.val;
     typeIn($("qText"),cur.q);$("ansText").textContent=cur.a;
-    const im=$("qImg"),cr=$("qCredit");if(cur.img){im.hidden=false;cr.textContent=/wikimedia/.test(cur.img)?"Фото: Wikimedia Commons":"";im.src=cur.img}else{im.removeAttribute("src");im.hidden=true;cr.textContent=""}
+    vClose();const isV=/^yt:/.test(cur.img);if(isV)vOpen(cur.img);
+    const im=$("qImg"),cr=$("qCredit");if(isV){im.removeAttribute("src");im.hidden=true;cr.textContent="Отрывок: YouTube"}else if(cur.img){im.hidden=false;cr.textContent=/wikimedia/.test(cur.img)?"Фото: Wikimedia Commons":"";im.src=cur.img}else{im.removeAttribute("src");im.hidden=true;cr.textContent=""}
     $("qOv").classList.add("on");
     ["qImg"].forEach(id=>{const el=$(id);el.classList.remove("fade");void el.offsetWidth;el.classList.add("fade")});
     drawQ();startTick();pub();
@@ -465,7 +514,7 @@ async function host(){
   }
   function setWin(t){
     if(!cur||cur.done||cur.win||cur.bl.includes(t))return;
-    cur.win=t;cur.ph="ans";aLeft=S.atime;beep(t===1?660:880,.35);drawQ();pub();
+    if(vPlaying())vStop("Пауза","Команда отвечает");cur.win=t;cur.ph="ans";aLeft=S.atime;beep(t===1?660:880,.35);drawQ();pub();
   }
   function markNone(){
     if(!cur.done){const key=cur.g+"-"+cur.i;S.used[key]=1;S.log.push({t:0,d:0,key,ch:S.chooser,r:cur.r})}
@@ -486,7 +535,7 @@ async function host(){
     }
     drawQ();render();
   }
-  function closeQ(){clearInterval(tick);cur=null;$("qOv").classList.remove("on");render()}
+  function closeQ(){clearInterval(tick);vClose();cur=null;$("qOv").classList.remove("on");render()}
   function undo(){
     const e=S.log.pop();if(!e)return;
     if(e.t)S.teams[e.t-1].score-=e.d;
@@ -508,12 +557,13 @@ async function host(){
   }
 
   document.addEventListener("click",e=>{
-    const t=e.target.closest("button,input[type=checkbox]");if(!t)return;
+    const t=e.target.closest("button,input[type=checkbox],[data-act]");if(!t)return;
     if(t.matches(".cell:not(.used)"))return openQ(+t.dataset.g,+t.dataset.i);
     if(t.dataset.act){const a=t.dataset.act;
       if(a==="ok")judge(true);else if(a==="no")judge(false);
       else if(a==="w1")setWin(1);else if(a==="w2")setWin(2);
       else if(a==="rev"){cur.rev=true;drawQ()}
+      else if(a==="vplay")vToggle();else if(a==="vre")vPlay(true);
       else if(a==="none"){markNone();drawQ();render()}
       else if(a==="back"||a==="close")closeQ();
       return;
@@ -543,6 +593,7 @@ async function host(){
     if(cur){
       if(e.key==="1")setWin(1);else if(e.key==="2")setWin(2);
       else if(e.key===" "){e.preventDefault();cur.rev=true;drawQ()}
+      else if((e.key==="v"||e.key==="м")&&vid)vToggle();
       else if(e.key==="Escape")closeQ();
     }else if(e.key==="Escape"){$("sOv").classList.remove("on");$("lOv").classList.remove("on")}
   });
@@ -550,9 +601,10 @@ async function host(){
   $("qImg").addEventListener("error",()=>{$("qCredit").textContent="Фото не загрузилось — проверьте интернет. Ответ ведущий может прочитать в «Показать ответ»."});
 
   startLink();
-  try{const res=await fetch("questions.json?v=9",{cache:"no-cache"});DB=await res.json()}catch(e){$("board").innerHTML='<div class="board done"><h2>Не удалось загрузить вопросы</h2><p>Обновите страницу.</p></div>';return}
-  if(S.sel.some(c=>!DB.cats[c])||(S.board&&S.board.some(b=>!DB.cats[b[0]]))){S.sel=DB.cats.map((_,i)=>i).slice(0,10);S.board=null}
-  if(S.dv!==9){S=Object.assign(fresh(S),{dv:9});S.seen={};S.sel=DB.cats.map((_,i)=>i)}
+  try{const res=await fetch("questions.json?v=10",{cache:"no-cache"});DB=await res.json()}catch(e){$("board").innerHTML='<div class="board done"><h2>Не удалось загрузить вопросы</h2><p>Обновите страницу.</p></div>';return}
+  if(S.sel.some(c=>!DB.cats[c])||(S.board&&S.board.some(b=>!DB.cats[b[0]]))){S.sel=DB.cats.map((_,i)=>i);S.board=null}
+  if(S.dv===9){const mi=DB.cats.findIndex(c=>c.id==="movie");if(mi>=0&&!S.sel.includes(mi))S.sel.push(mi);S=Object.assign(fresh(S),{dv:10})}
+  else if(S.dv!==10){S=Object.assign(fresh(S),{dv:10});S.seen={};S.sel=DB.cats.map((_,i)=>i)}
   render();
 }
 
