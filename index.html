@@ -68,6 +68,7 @@ h1 span{color:var(--gold)}
 .qvid{position:relative;width:min(100%,760px,calc(36vh*16/9));aspect-ratio:16/9;margin:18px auto 0;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 12px 30px rgba(0,0,0,.45)}
 /* плеер выше окна: полоса с названием сверху и «Другие видео»/логотип снизу уходят за край, фильм виден целиком */
 .qvid iframe,.qvid #ytBox{position:absolute;left:0;top:-30%;width:100%;height:160%;border:0}
+.qvid.adm iframe{top:0;height:100%} /* реклама: показать целиком, чтобы была видна кнопка «Пропустить» */
 
 .vshield{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;padding:16px;background:#060b2b;color:var(--ink);font:400 clamp(18px,2.4vw,28px) "Russo One",sans-serif;cursor:pointer}
 .vshield small{font:400 14px Rubik,sans-serif;color:var(--mute)}
@@ -453,7 +454,7 @@ async function host(){
     return ytReady;
   }
   // режимы заслонки: wait/stop/adask — закрыта; play — прозрачная, но не пропускает мышь; ad — пропускает клики (пропустить рекламу)
-  function vShield(t,sub,mode){const sh=$("vShield");if(vid)vid.shown=mode;sh.className="vshield"+(mode==="play"||mode==="ad"?" "+mode:"");sh.innerHTML=t?esc(t)+(sub?"<small>"+esc(sub)+"</small>":""):""}
+  function vShield(t,sub,mode){const sh=$("vShield");if(vid)vid.shown=mode;$("qVid").classList.toggle("adm",mode==="ad");sh.className="vshield"+(mode==="play"||mode==="ad"?" "+mode:"");sh.innerHTML=t?esc(t)+(sub?"<small>"+esc(sub)+"</small>":""):""}
   function vPlaying(){return !!(vid&&vid.st==="play")}
   function vHalt(){if(!vid)return;vid.st="stop";clearInterval(vTick);try{yt&&yt.pauseVideo()}catch(e){}}
   function vPause(msg,sub,label){vHalt();vShield(msg,sub,"stop");$("vPlay").textContent=label||"▶ Продолжить";drawTimer()}
@@ -519,7 +520,7 @@ async function host(){
         }});
     }).catch(()=>{if(vid===me)vShield("Видео не загрузилось","Нужен интернет. Ответ — в «Показать ответ»","stop")});
   }
-  function vClose(){clearInterval(vTick);vid=null;try{yt&&yt.destroy()}catch(e){}yt=null;$("ytBox").outerHTML='<div id="ytBox"></div>';$("qVid").hidden=true;$("vCtl").hidden=true}
+  function vClose(){clearInterval(vTick);vid=null;try{yt&&yt.destroy()}catch(e){}yt=null;$("ytBox").outerHTML='<div id="ytBox"></div>';$("qVid").hidden=true;$("qVid").classList.remove("adm");$("vCtl").hidden=true}
   function openQ(g,i){
     const b=S.board[g],q=DB.cats[b[0]].q[b[1][i]];
     cur={g,i,r:S.round,val:BASE[i]*(S.round+1),tok:tok(),ph:"open",win:0,bl:[],done:0,ok:0,rev:false,cat:DB.cats[b[0]].name+(q[4]?" · "+q[4]:""),q:q[1],a:q[2],img:q[3]||""};
